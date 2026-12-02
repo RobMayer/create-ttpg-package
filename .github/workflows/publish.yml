@@ -25,5 +25,7 @@ jobs:
               run: npm install -g npm@latest
             - name: Install Dependencies
               run: pnpm install --frozen-lockfile
-            - name: Lint, Build, and Publish
+            - name: Build
+              run: pnpm run build
+            - name: Publish
               run: npm publish --access public --provenance
