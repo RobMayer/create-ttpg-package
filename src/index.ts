@@ -87,7 +87,17 @@ const buildProject = async () => {
         output: process.stdout,
     });
 
-    let projectId = process.argv.slice(2).find((g) => !g.startsWith("-"));
+    const FLAGS_WITH_VALUES = new Set(["--template", "--pm"]);
+    const args = process.argv.slice(2);
+    let projectId: string | undefined;
+    for (let i = 0; i < args.length; i++) {
+        if (FLAGS_WITH_VALUES.has(args[i])) {
+            i++;
+        } else if (!args[i].startsWith("-")) {
+            projectId = args[i];
+            break;
+        }
+    }
     let idProvided = true;
     const autoConfirm = process.argv.includes("-y");
     const pmArgIdx = process.argv.indexOf("--pm");
