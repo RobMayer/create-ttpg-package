@@ -160,6 +160,9 @@ const buildProject = async () => {
         try {
             await fs.cp(templateDir, projectDir, { recursive: true });
             await fs.rename(path.join(projectDir, "gitignore"), path.join(projectDir, ".gitignore"));
+            if (await pathExists(path.join(projectDir, "npmrc"))) {
+                await fs.rename(path.join(projectDir, "npmrc"), path.join(projectDir, ".npmrc"));
+            }
             await fs.rename(path.join(projectDir, "template.package.json"), path.join(projectDir, "package.json"));
             if (await pathExists(path.join(projectDir, "template.tsconfig.json"))) {
                 await fs.rename(path.join(projectDir, "template.tsconfig.json"), path.join(projectDir, "tsconfig.json"));
