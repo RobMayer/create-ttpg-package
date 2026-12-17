@@ -1,6 +1,6 @@
 {
     "name": "create-ttpg-package",
-    "version": "1.7.0",
+    "version": "43.0.0",
     "description": "",
     "repository": {
         "type": "git",
@@ -24,13 +24,13 @@
     "packageManager": "pnpm@11.17.0+sha512.cca3cea332ad254bb84145f966d19f4879615210346fc92c79a047f23a0d7b3cca3c3792f0076ba1f1831d277efbcf0a9119b31a9a60eca7fb3d6231f331ef72",
     "devDependencies": {
         "@types/cross-spawn": "^6.0.6",
-        "@types/node": "^20.10.6",
-        "@types/uuid": "^9.0.7",
-        "typescript": "^5.3.3"
+        "@types/node": "^26.6.12",
+        "@types/uuid": "^11.0.0",
+        "typescript": "^7.0.2"
     },
     "dependencies": {
         "colorette": "^2.0.20",
-        "cross-spawn": "^7.0.3",
-        "uuid": "^9.0.1"
+        "cross-spawn": "^8.0.0",
+        "uuid": "^14.0.3"
     }
 }

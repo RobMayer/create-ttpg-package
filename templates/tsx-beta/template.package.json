@@ -1,0 +1,25 @@
+{
+    "name": "tsx-beta-template",
+    "version": "0.0.1",
+    "scripts": {
+        "setup": "ttpg-scripts setup",
+        "dev": "ttpg-scripts dev",
+        "clean": "ttpg-scripts clean",
+        "reset": "ttpg-scripts reset",
+        "build": "ttpg-scripts build",
+        "purge": "ttpg-scripts purge",
+        "libpack": "ttpg-scripts libpack",
+        "watch": "ttpg-scripts watch",
+        "postpublish": "ttpg-scripts postpublish"
+    },
+    "keywords": [],
+    "author": "",
+    "dependencies": {
+        "jsx-in-ttpg": "next"
+    },
+    "devDependencies": {
+        "@tabletop-playground/api": "github:plasticity-studios/tabletop-playground-api#beta",
+        "ttpg-scripts": "next",
+        "typescript": "^7.0.2"
+    }
+}

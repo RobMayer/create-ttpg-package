@@ -1,5 +1,5 @@
 {
-    "name": "tsx-template",
+    "name": "javascript-template",
     "version": "0.0.1",
     "scripts": {
         "setup": "ttpg-scripts setup",

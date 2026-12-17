@@ -1,5 +1,5 @@
 {
-    "name": "typescript-template",
+    "name": "tsx-template",
     "version": "0.0.1",
     "scripts": {
         "setup": "ttpg-scripts setup",
@@ -20,6 +20,6 @@
     "devDependencies": {
         "@tabletop-playground/api": "^0.41.0",
         "ttpg-scripts": "^1.7.0",
-        "typescript": "^5.3.3"
+        "typescript": "^7.0.2"
     }
 }

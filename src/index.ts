@@ -11,29 +11,37 @@ const ASSET_DIRS = ["Fonts", "Models", "Sounds", "States", "Templates", "Texture
 
 const TEMPLATE_ALIASES = {
     javascript: "javascript",
+    "javascript-beta": "javascript-beta",
     typescript: "typescript",
+    "typescript-beta": "typescript-beta",
     js: "javascript",
+    "js-beta": "javascript-beta",
     ts: "typescript",
+    "ts-beta": "typescript-beta",
     tsx: "tsx",
+    "tsx-beta": "tsx-beta",
 } as const;
 
-const NEEDS_TRANSPILE = ["typescript", "tsx"];
+const NEEDS_TRANSPILE = ["typescript", "tsx", "typescript-beta", "tsx-beta"];
 
-const SUPPORTED_TEMPLATES: (keyof typeof TEMPLATE_ALIASES)[] = ["javascript", "typescript", "ts", "js", "tsx"];
+const SUPPORTED_TEMPLATES: (keyof typeof TEMPLATE_ALIASES)[] = ["javascript", "typescript", "ts", "js", "tsx", "typescript-beta", "javascript-beta", "tsx-beta", "js-beta", "ts-beta"];
 
 export const Logger = {
     log: (...messages: string[]) => console.log(chalk.white(messages.join(" "))),
     notice: (...messages: string[]) => console.log(chalk.blueBright(messages.join(" "))),
     error: (...messages: string[]) => console.error(chalk.redBright(messages.join(" "))),
-    success: (...messages: string[]) => console.error(chalk.greenBright(messages.join(" "))),
+    success: (...messages: string[]) => console.log(chalk.greenBright(messages.join(" "))),
     warning: (...messages: string[]) => console.error(chalk.yellowBright(messages.join(" "))),
     welcome: () => console.log(chalk.cyanBright(chalk.underline("Good Morning, Captain!"))),
     complete: () => console.log(chalk.cyanBright(chalk.underline("Good Hunting!"))),
 };
 
-const runInstaller = async (cwd: string) => {
+const SUPPORTED_PACKAGE_MANAGERS = ["npm", "pnpm", "yarn"] as const;
+type PackageManager = (typeof SUPPORTED_PACKAGE_MANAGERS)[number];
+
+const runInstaller = async (cwd: string, pm: PackageManager) => {
     return new Promise((resolve, reject) => {
-        const child = spawn("yarn", ["install"], { stdio: "pipe", cwd });
+        const child = spawn(pm, ["install"], { stdio: "pipe", cwd });
         child.on("error", (e) => reject(e));
         child.on("close", (code: number) => (code > 0 ? reject(code) : resolve(0)));
     });
@@ -82,6 +90,9 @@ const buildProject = async () => {
     let projectId = process.argv.slice(2).find((g) => !g.startsWith("-"));
     let idProvided = true;
     const autoConfirm = process.argv.includes("-y");
+    const pmArgIdx = process.argv.indexOf("--pm");
+    const pmArg = pmArgIdx > -1 ? process.argv[pmArgIdx + 1] : undefined;
+    const pm: PackageManager = pmArg && (SUPPORTED_PACKAGE_MANAGERS as readonly string[]).includes(pmArg) ? (pmArg as PackageManager) : "npm";
 
     if (!projectId) {
         projectId = await input.question(chalk.whiteBright("Enter a name for your package: "));
@@ -98,7 +109,7 @@ const buildProject = async () => {
         const inputSlug = autoConfirm || idProvided ? suggestedSlug : (await input.question(chalk.whiteBright(`Enter 'slug' identifier for your package [${chalk.white(suggestedSlug)}]: `))).trim();
         const projectSlug = inputSlug !== "" ? inputSlug : suggestedSlug;
 
-        const template = process.argv.indexOf("--template") > -1 ? process.argv[process.argv.indexOf("--template") + 1] ?? "javascript" : "javascript";
+        const template = process.argv.indexOf("--template") > -1 ? (process.argv[process.argv.indexOf("--template") + 1] ?? "javascript") : "javascript";
 
         if (!SUPPORTED_TEMPLATES.includes(template as keyof typeof TEMPLATE_ALIASES)) {
             throw Error("unrecognized template");
@@ -174,9 +185,9 @@ const buildProject = async () => {
                         GUID: devGuid,
                     },
                     null,
-                    2
+                    2,
                 ),
-                "utf-8"
+                "utf-8",
             );
             await Promise.all(ASSET_DIRS.map((dir) => fs.symlink(path.join(projectDir, "assets", dir), path.join(projectDir, "dev", `${projectSlug}_dev`, dir), "junction")));
             Logger.success("dev directory created");
@@ -200,8 +211,8 @@ const buildProject = async () => {
                         },
                     },
                     null,
-                    2
-                )
+                    2,
+                ),
             );
             Logger.success("project config written");
         } catch (e) {
@@ -221,7 +232,7 @@ const buildProject = async () => {
         }
         Logger.log("installing workspace dependencies...");
         try {
-            await runInstaller(projectDir);
+            await runInstaller(projectDir, pm);
             Logger.success("workspace dependencies installed");
         } catch (e) {
             Logger.error("could not install workspace dependencies");
