@@ -15,7 +15,7 @@
     "keywords": [],
     "author": "",
     "devDependencies": {
-        "@tabletop-playground/api": "github:plasticity-studios/tabletop-playground-api#beta",
+        "@tabletop-playground/api": "0.43.0",
         "ttpg-scripts": "next",
         "typescript": "^7.0.2"
     }
